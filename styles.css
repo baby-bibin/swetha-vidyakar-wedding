@@ -13,13 +13,14 @@
 
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 20px; }
-body { margin: 0; background: var(--cream); color: var(--ink); font-family: var(--sans); font-size: 14px; -webkit-font-smoothing: antialiased; }
+body { margin: 0; background: #211a38; color: var(--ink); font-family: var(--sans); font-size: 14px; -webkit-font-smoothing: antialiased; }
 img { display: block; width: 100%; }
 a { color: inherit; text-decoration: none; }
 .skip-link:not(:focus) { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
 .skip-link:focus { position: fixed; z-index: 20; top: 12px; left: 12px; padding: 12px 16px; background: white; }
 .scroll-progress { position: fixed; z-index: 15; top: 0; left: 0; width: 0; height: 4px; background: var(--yellow); transform-origin: left; }
-.poster { position: relative; min-height: 100svh; overflow: hidden; padding: 0 7% 36px; background: #211a38; color: var(--cream); isolation: isolate; }
+main { position: relative; isolation: isolate; }
+.poster { position: relative; z-index: 1; min-height: 100svh; overflow: hidden; padding: 0 7% 36px; background: transparent; color: var(--cream); }
 .poster::before { position: absolute; z-index: 3; inset: 14px; border: 1px solid rgb(255 243 220 / 24%); content: ""; pointer-events: none; }
 .poster-header { position: relative; z-index: 4; display: flex; height: 82px; align-items: center; justify-content: space-between; border-bottom: 1px solid rgb(255 243 220 / 28%); }
 .monogram { font: 600 27px/1 var(--serif); letter-spacing: -.08em; }
@@ -28,7 +29,7 @@ a { color: inherit; text-decoration: none; }
 .header-note { color: rgb(255 243 220 / 78%); }
 .edition { color: var(--yellow); }
 .edition i { padding-left: 6px; font-style: normal; }
-.poster-world { position: absolute; z-index: -1; inset: 0; overflow: hidden; background: #34203e; }
+.poster-world { position: fixed; z-index: 0; inset: 0; width: 100%; height: 100svh; overflow: hidden; background: #34203e; pointer-events: none; }
 .poster-backdrop { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 64% center; }
 .poster-world::after { position: absolute; inset: 0; background: linear-gradient(90deg, rgb(24 17 42 / 87%) 0%, rgb(28 17 43 / 61%) 37%, rgb(28 17 43 / 8%) 74%), linear-gradient(0deg, rgb(22 16 39 / 82%) 0%, transparent 54%, rgb(25 18 42 / 24%) 100%), linear-gradient(120deg, rgb(131 74 157 / 22%), transparent 58%); content: ""; }
 .love-scene { position: absolute; inset: 0; display: block; width: 100%; height: 100%; pointer-events: none; }
@@ -55,7 +56,7 @@ a { color: inherit; text-decoration: none; }
 .bloom-moment circle, .date-flower circle { fill: currentColor; }
 .bloom-turn { transform-box: fill-box; transform-origin: center; animation: flower-turn 50s linear infinite; }
 .poster-side-note { position: absolute; bottom: 25px; left: 8%; color: rgb(255 243 220 / 67%); font-size: 7px; letter-spacing: .2em; writing-mode: vertical-rl; }
-.moment { position: relative; display: grid; min-height: 780px; grid-template-columns: 1fr 1fr; align-items: center; gap: 4%; overflow: hidden; padding: 105px max(8%, calc((100% - 1120px) / 2)); background: var(--cream); }
+.moment { position: relative; z-index: 1; display: grid; min-height: 780px; grid-template-columns: 1fr 1fr; align-items: center; gap: 4%; overflow: hidden; padding: 105px max(8%, calc((100% - 1120px) / 2)); background: rgb(255 243 220 / 86%); }
 .moment::before { position: absolute; top: -230px; left: -220px; width: 460px; aspect-ratio: 1; border: 1px solid rgb(141 120 206 / 20%); border-radius: 50%; box-shadow: 0 0 0 25px rgb(141 120 206 / 5%), 0 0 0 50px rgb(141 120 206 / 4%); content: ""; }
 .moment-heading { position: relative; z-index: 1; max-width: 500px; padding: 12px 0 20px; }
 .moment-heading .eyebrow { color: var(--green); }
@@ -76,7 +77,7 @@ a { color: inherit; text-decoration: none; }
 .pile-note i { font: normal 14px var(--sans); }
 .moment-next { position: absolute; bottom: 28px; left: 50%; display: grid; width: 27px; height: 43px; place-items: start center; padding-top: 7px; border: 1px solid rgb(37 52 83 / 34%); border-radius: 20px; transform: translateX(-50%); }
 .moment-next span { width: 3px; height: 8px; border-radius: 3px; background: var(--coral); animation: scroll-dot 1.5s ease-in-out infinite; }
-.date-scene { position: relative; display: grid; min-height: 720px; place-items: center; overflow: hidden; padding: 90px 7%; background: var(--ink); color: var(--cream); text-align: center; }
+.date-scene { position: relative; z-index: 1; display: grid; min-height: 720px; place-items: center; overflow: hidden; padding: 90px 7%; background: rgb(37 52 83 / 84%); color: var(--cream); text-align: center; }
 .date-scene::before { position: absolute; inset: 18px; border: 1px solid rgb(255 243 220 / 21%); content: ""; pointer-events: none; }
 .date-scene::after { position: absolute; top: 50%; left: 50%; width: min(74vw, 630px); aspect-ratio: 1; border: 1px solid rgb(255 243 220 / 15%); border-radius: 50%; box-shadow: 0 0 0 30px rgb(255 243 220 / 3%), 0 0 0 70px rgb(255 243 220 / 2%); content: ""; transform: translate(-50%, -50%); }
 .date-sun { position: absolute; top: 50%; left: 50%; width: min(56vw, 460px); aspect-ratio: 1; border-radius: 50%; background: var(--violet); opacity: .23; transform: translate(-50%, -50%); animation: sun-breathe 8s ease-in-out infinite; }
@@ -96,7 +97,7 @@ a { color: inherit; text-decoration: none; }
 .venue-note span { padding: 0 7px; color: var(--yellow); }
 .date-flower { position: absolute; z-index: 1; top: 13%; right: 11%; width: 110px; color: var(--coral); fill: none; stroke: currentColor; stroke-width: 1; animation: flower-float 7s ease-in-out infinite; }
 .date-side-note { position: absolute; bottom: 29px; left: 7%; color: rgb(255 243 220 / 47%); font-size: 7px; letter-spacing: .2em; writing-mode: vertical-rl; }
-.ending { display: flex; min-height: 84px; align-items: center; justify-content: space-between; gap: 15px; padding: 20px 8%; background: var(--yellow); color: var(--ink); }
+.ending { position: relative; z-index: 1; display: flex; min-height: 84px; align-items: center; justify-content: space-between; gap: 15px; padding: 20px 8%; background: rgb(244 207 88 / 90%); color: var(--ink); }
 .ending > span { font: 500 19px var(--serif); }
 .ending i { color: var(--coral); font-style: normal; }
 .ending a { font-size: 8px; letter-spacing: .12em; text-transform: uppercase; }

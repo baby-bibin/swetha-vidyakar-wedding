@@ -1,7 +1,7 @@
 function initializeScene(THREE) {
 const canvas = document.querySelector(".love-scene");
-const host = document.querySelector(".poster");
-if (!canvas || !host) throw new Error("The wedding scene canvas is missing.");
+const world = document.querySelector(".poster-world");
+if (!canvas || !world) throw new Error("The wedding scene canvas is missing.");
 
 let renderer;
 try {
@@ -117,11 +117,10 @@ if (!renderer) {
   const pointerTarget = new THREE.Vector2();
   const clock = new THREE.Clock();
   let frameId = 0;
-  let scrollProgress = 0;
 
   function resizeScene() {
-    const width = host.clientWidth;
-    const height = host.clientHeight;
+    const width = world.clientWidth;
+    const height = world.clientHeight;
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
     renderer.setSize(width, height, false);
     camera.aspect = width / height;
@@ -151,18 +150,16 @@ if (!renderer) {
     const delta = Math.min(clock.getDelta(), 0.05);
     const time = clock.elapsedTime;
     pointer.lerp(pointerTarget, 0.035);
-    const bounds = host.getBoundingClientRect();
-    scrollProgress = THREE.MathUtils.clamp(-bounds.top / bounds.height, 0, 1);
     camera.position.x += (pointer.x * 0.42 - camera.position.x) * 0.035;
-    camera.position.y += (pointer.y * 0.28 - scrollProgress * 0.75 - camera.position.y) * 0.035;
-    camera.lookAt(0, -scrollProgress * 0.4, 0);
+    camera.position.y += (pointer.y * 0.28 - camera.position.y) * 0.035;
+    camera.lookAt(0, 0, 0);
 
     heart.rotation.y = Math.sin(time * 0.55) * 0.42;
     heart.rotation.x = Math.cos(time * 0.42) * 0.12;
     heart.position.y += Math.sin(time * 0.7) * delta * 0.16;
     weddingRings.rotation.y += delta * 0.12;
     weddingRings.rotation.z = Math.sin(time * 0.45) * 0.12;
-    weddingRings.position.y = (host.clientWidth < 800 ? -1.75 : -2.05) + Math.sin(time * 0.8) * 0.12;
+    weddingRings.position.y = (world.clientWidth < 800 ? -1.75 : -2.05) + Math.sin(time * 0.8) * 0.12;
     flower.rotation.y = Math.sin(time * 0.4) * 0.24;
     flower.rotation.z += delta * 0.08;
 
@@ -177,15 +174,14 @@ if (!renderer) {
 
   function onPointerMove(event) {
     if (reducedMotion || !window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
-    const bounds = host.getBoundingClientRect();
     pointerTarget.set(
-      ((event.clientX - bounds.left) / bounds.width - 0.5) * 2,
-      (0.5 - (event.clientY - bounds.top) / bounds.height) * 2,
+      (event.clientX / window.innerWidth - 0.5) * 2,
+      (0.5 - event.clientY / window.innerHeight) * 2,
     );
   }
 
-  host.addEventListener("pointermove", onPointerMove);
-  host.addEventListener("pointerleave", () => pointerTarget.set(0, 0));
+  window.addEventListener("pointermove", onPointerMove);
+  window.addEventListener("blur", () => pointerTarget.set(0, 0));
   window.addEventListener("resize", resizeScene);
   document.addEventListener("visibilitychange", () => {
     if (document.hidden) {
