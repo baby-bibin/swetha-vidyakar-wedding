@@ -19,48 +19,41 @@ a { color: inherit; text-decoration: none; }
 .skip-link:not(:focus) { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
 .skip-link:focus { position: fixed; z-index: 20; top: 12px; left: 12px; padding: 12px 16px; background: white; }
 .scroll-progress { position: fixed; z-index: 15; top: 0; left: 0; width: 0; height: 4px; background: var(--yellow); transform-origin: left; }
-.poster { position: relative; min-height: max(760px, 100svh); overflow: hidden; padding: 0 8% 65px; background: var(--coral); color: var(--cream); }
-.poster::before { position: absolute; inset: 14px; border: 1px solid rgb(255 243 220 / 32%); content: ""; pointer-events: none; }
-.poster::after { position: absolute; right: 3%; bottom: -240px; width: 490px; aspect-ratio: 1; border: 1px solid rgb(255 243 220 / 23%); border-radius: 50%; box-shadow: 0 0 0 25px rgb(255 243 220 / 5%), 0 0 0 50px rgb(255 243 220 / 4%); content: ""; pointer-events: none; }
-.poster-header { position: relative; z-index: 3; display: flex; height: 82px; align-items: center; justify-content: space-between; border-bottom: 1px solid rgb(255 243 220 / 28%); }
+.poster { position: relative; min-height: 100svh; overflow: hidden; padding: 0 7% 36px; background: #211a38; color: var(--cream); isolation: isolate; }
+.poster::before { position: absolute; z-index: 3; inset: 14px; border: 1px solid rgb(255 243 220 / 24%); content: ""; pointer-events: none; }
+.poster-header { position: relative; z-index: 4; display: flex; height: 82px; align-items: center; justify-content: space-between; border-bottom: 1px solid rgb(255 243 220 / 28%); }
 .monogram { font: 600 27px/1 var(--serif); letter-spacing: -.08em; }
 .monogram span { margin: 0 3px; color: var(--yellow); font-size: .75em; font-style: italic; }
 .header-note, .edition { font-size: 8px; letter-spacing: .19em; text-transform: uppercase; }
 .header-note { color: rgb(255 243 220 / 78%); }
 .edition { color: var(--yellow); }
 .edition i { padding-left: 6px; font-style: normal; }
-.poster-layout { position: relative; z-index: 1; display: grid; width: min(100%, 1190px); min-height: calc(100svh - 148px); grid-template-columns: 1.04fr .96fr; align-items: center; gap: 5%; margin: 0 auto; padding: 38px 0 20px; }
-.poster-copy { position: relative; z-index: 2; padding: 20px 0 32px 3%; }
+.poster-world { position: absolute; z-index: -1; inset: 0; overflow: hidden; background: #34203e; }
+.poster-backdrop { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 64% center; }
+.poster-world::after { position: absolute; inset: 0; background: linear-gradient(90deg, rgb(24 17 42 / 87%) 0%, rgb(28 17 43 / 61%) 37%, rgb(28 17 43 / 8%) 74%), linear-gradient(0deg, rgb(22 16 39 / 82%) 0%, transparent 54%, rgb(25 18 42 / 24%) 100%), linear-gradient(120deg, rgb(131 74 157 / 22%), transparent 58%); content: ""; }
+.love-scene { position: absolute; inset: 0; display: block; width: 100%; height: 100%; pointer-events: none; }
+.poster-layout { position: absolute; z-index: 2; inset: 105px 8% 76px; display: flex; align-items: flex-end; justify-content: space-between; gap: 5%; }
+.poster-copy { position: relative; z-index: 2; width: min(100%, 690px); padding: 0 0 0 2%; }
 .eyebrow { margin: 0; font-size: 9px; font-weight: 500; letter-spacing: .18em; text-transform: uppercase; }
 .eyebrow-star { display: inline-block; margin-right: 7px; color: var(--yellow); animation: flower-rock 4s ease-in-out infinite; }
 .poster-copy > .eyebrow { color: rgb(255 243 220 / 85%); }
-.poster h1 { margin: 34px 0 6px; font: 500 clamp(82px, 11vw, 154px)/.7 var(--serif); letter-spacing: -.075em; }
+.poster h1 { margin: 22px 0 6px; font: 500 clamp(62px, 8.3vw, 122px)/.72 var(--serif); letter-spacing: -.075em; text-shadow: 0 10px 35px rgb(20 13 32 / 22%); }
 .poster h1 span { display: block; }
-.poster h1 i { display: block; width: max-content; margin: 19px 0 14px 14%; color: var(--yellow); font-size: .42em; font-weight: 400; line-height: .65; }
-.poster-subtitle { margin: 19px 0 26px; font: 500 clamp(24px, 3vw, 35px)/1 var(--hand); }
+.poster h1 i { display: block; width: max-content; margin: 8px 0 7px 12%; color: var(--yellow); font-size: .38em; font-weight: 400; line-height: .65; }
+.poster-subtitle { margin: 17px 0 24px; font: 500 clamp(24px, 3vw, 35px)/1 var(--hand); }
 .poster-subtitle em { color: var(--yellow); font-style: normal; }
 .poster-date { display: flex; width: max-content; align-items: center; gap: 13px; padding: 9px 13px; background: var(--yellow); color: var(--ink); transform: rotate(-2deg); }
 .poster-date span { font-size: 7px; font-weight: 700; letter-spacing: .14em; }
 .poster-date time { font-size: 9px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; }
-.poster-scroll { display: flex; width: max-content; align-items: center; gap: 13px; margin-top: 38px; color: rgb(255 243 220 / 83%); font-size: 8px; letter-spacing: .15em; text-transform: uppercase; }
-.poster-scroll i { display: grid; width: 25px; height: 25px; place-items: center; border: 1px solid rgb(255 243 220 / 52%); border-radius: 50%; color: var(--yellow); font-size: 13px; font-style: normal; animation: nudge 1.8s ease-in-out infinite; }
-.poster-art { position: relative; width: min(100%, 510px); height: min(66vh, 590px); min-height: 430px; justify-self: end; margin-right: 2%; }
-.poster-art-shadow, .poster-photo { position: absolute; inset: 0 5% 0 7%; }
-.poster-art-shadow { background: var(--violet); transform: rotate(5deg) translate(13px, 7px); }
-.poster-photo { overflow: hidden; border: 9px solid var(--cream); border-radius: 48% 48% 3px 3px / 34% 34% 3px 3px; background: #d7ba9d; box-shadow: 0 19px 40px rgb(50 34 49 / 17%); transform: rotate(-2deg); }
-.poster-photo img { height: 100%; object-fit: cover; object-position: 72% center; animation: image-arrive 1.3s ease both, image-breathe 17s 1.3s ease-in-out infinite alternate; }
-.date-sticker { position: absolute; z-index: 2; top: 10%; left: -1%; display: flex; width: 95px; aspect-ratio: 1; flex-direction: column; align-items: center; justify-content: center; border-radius: 50%; background: var(--yellow); color: var(--ink); box-shadow: 0 7px 22px rgb(50 34 49 / 18%); transform: rotate(-10deg); animation: sticker-float 5s ease-in-out infinite; }
-.date-sticker::before { position: absolute; inset: 6px; border: 1px dashed rgb(37 52 83 / 52%); border-radius: inherit; content: ""; }
-.date-sticker span, .date-sticker small { font-size: 7px; font-weight: 600; letter-spacing: .13em; }
-.date-sticker strong { font: 500 42px/.84 var(--serif); }
-.scribble { position: absolute; z-index: 2; right: -9%; bottom: 5%; width: 38%; color: var(--yellow); stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
-.scribble path:first-child { stroke-dasharray: 340; stroke-dashoffset: 340; animation: draw-scribble 2.5s .8s ease forwards; }
-.photo-caption { position: absolute; z-index: 3; right: -5%; bottom: 18%; color: white; font: 500 20px var(--hand); transform: rotate(-8deg); }
+.scene-callout { width: min(290px, 31vw); flex: 0 0 auto; margin: 0 0 1.5% auto; padding: 23px 24px 21px; border: 1px solid rgb(255 255 255 / 28%); border-radius: 17px; background: rgb(98 77 191 / 68%); box-shadow: 0 20px 60px rgb(19 13 39 / 25%), inset 0 1px rgb(255 255 255 / 23%); backdrop-filter: blur(16px); }
+.scene-callout > span { color: rgb(255 243 220 / 77%); font-size: 8px; letter-spacing: .2em; }
+.scene-callout > span i { padding: 0 3px; color: var(--yellow); font-style: normal; }
+.scene-callout p { margin: 15px 0 23px; font: 500 30px/.95 var(--serif); }
+.scene-callout > a { display: flex; align-items: center; justify-content: space-between; gap: 14px; color: var(--yellow); font-size: 9px; letter-spacing: .1em; text-transform: uppercase; }
+.scene-callout > a i { font-size: 16px; font-style: normal; animation: nudge 1.8s ease-in-out infinite; }
 .bloom { position: absolute; overflow: visible; fill: none; stroke: currentColor; stroke-width: 1.1; }
-.bloom-poster { top: 12%; right: 39%; width: 112px; color: var(--yellow); animation: flower-float 6s ease-in-out infinite; }
-.bloom-poster circle, .bloom-moment circle, .date-flower circle { fill: currentColor; }
+.bloom-moment circle, .date-flower circle { fill: currentColor; }
 .bloom-turn { transform-box: fill-box; transform-origin: center; animation: flower-turn 50s linear infinite; }
-.poster-sun { position: absolute; top: 16%; right: 11%; width: min(43vw, 520px); aspect-ratio: 1; border-radius: 50%; background: var(--yellow); opacity: .25; }
 .poster-side-note { position: absolute; bottom: 25px; left: 8%; color: rgb(255 243 220 / 67%); font-size: 7px; letter-spacing: .2em; writing-mode: vertical-rl; }
 .moment { position: relative; display: grid; min-height: 780px; grid-template-columns: 1fr 1fr; align-items: center; gap: 4%; overflow: hidden; padding: 105px max(8%, calc((100% - 1120px) / 2)); background: var(--cream); }
 .moment::before { position: absolute; top: -230px; left: -220px; width: 460px; aspect-ratio: 1; border: 1px solid rgb(141 120 206 / 20%); border-radius: 50%; box-shadow: 0 0 0 25px rgb(141 120 206 / 5%), 0 0 0 50px rgb(141 120 206 / 4%); content: ""; }
@@ -114,25 +107,22 @@ a { color: inherit; text-decoration: none; }
 @keyframes flower-turn { to { rotate: 360deg; } }
 @keyframes flower-float { 50% { transform: translateY(-13px) rotate(8deg); } }
 @keyframes flower-rock { 50% { transform: rotate(25deg) scale(1.15); } }
-@keyframes sticker-float { 50% { translate: 0 -9px; rotate: 4deg; } }
 @keyframes nudge { 50% { translate: 0 5px; } }
-@keyframes image-arrive { from { opacity: .4; clip-path: inset(14% 12% 14% 12% round 48%); } to { opacity: 1; clip-path: inset(0 round 48% 48% 3px 3px / 34% 34% 3px 3px); } }
-@keyframes image-breathe { from { transform: scale(1); } to { transform: scale(1.07); } }
-@keyframes draw-scribble { to { stroke-dashoffset: 0; } }
 @keyframes scroll-dot { 65% { transform: translateY(12px); opacity: .25; } }
 @keyframes sun-breathe { 50% { scale: 1.13; opacity: .35; } }
 @media (max-width: 800px) {
-  .poster { min-height: auto; padding: 0 6% 65px; }
+  .poster { min-height: 100svh; padding: 0 6% 36px; }
   .poster-header { height: 68px; }
   .header-note { display: none; }
-  .poster-layout { min-height: auto; grid-template-columns: 1fr; gap: 28px; padding: 50px 0 30px; }
-  .poster-copy { padding: 8px 0 4px; }
-  .poster h1 { margin-top: 29px; font-size: clamp(75px, 17vw, 120px); }
-  .poster-art { width: min(82%, 480px); height: min(105vw, 540px); min-height: 380px; justify-self: center; margin: 0; }
-  .bloom-poster { top: 32%; right: 5%; width: 84px; }
-  .poster-sun { top: 46%; right: -10%; width: min(70vw, 390px); }
-  .poster-side-note { bottom: 21px; left: 6%; font-size: 6px; }
-  .poster::after { right: -35%; bottom: -145px; width: 360px; }
+  .poster-backdrop { object-position: 65% center; }
+  .poster-layout { inset: 95px 6% 50px; flex-direction: column; align-items: flex-start; justify-content: flex-end; gap: 26px; }
+  .poster-copy { width: 100%; padding: 0; }
+  .poster h1 { margin-top: 17px; font-size: clamp(54px, 12vw, 84px); }
+  .poster-subtitle { margin: 13px 0 20px; }
+  .scene-callout { width: min(100%, 300px); margin: 0 0 0 auto; padding: 17px 20px; }
+  .scene-callout p { margin: 10px 0 16px; font-size: 25px; }
+  .poster-side-note { display: none; }
+  .poster-world::after { background: linear-gradient(90deg, rgb(24 17 42 / 66%), rgb(28 17 43 / 17%) 90%), linear-gradient(0deg, rgb(22 16 39 / 87%), transparent 80%, rgb(25 18 42 / 28%)); }
   .moment { min-height: auto; grid-template-columns: 1fr; gap: 34px; padding: 85px 8% 95px; }
   .moment-heading h2 { font-size: clamp(58px, 13vw, 78px); }
   .portrait-pile { width: min(100%, 470px); height: min(118vw, 510px); min-height: 410px; justify-self: center; }
@@ -150,12 +140,10 @@ a { color: inherit; text-decoration: none; }
 @media (max-width: 430px) {
   .edition { font-size: 6px; letter-spacing: .12em; }
   .poster-copy > .eyebrow { font-size: 8px; }
-  .poster h1 { font-size: 76px; }
-  .poster-art { width: 88%; min-height: 350px; }
-  .date-sticker { width: 76px; }
-  .date-sticker strong { font-size: 35px; }
-  .date-sticker span, .date-sticker small { font-size: 6px; }
-  .photo-caption { right: -5%; bottom: 16%; font-size: 17px; }
+  .poster-layout { inset: 90px 6% 36px; }
+  .poster h1 { font-size: clamp(52px, 14vw, 62px); }
+  .scene-callout { padding: 15px 18px; }
+  .scene-callout p { font-size: 23px; }
   .portrait { width: 63%; padding: 8px 8px 24px; }
   .portrait img { height: 270px; }
   .countdown { gap: 7px; margin-top: 34px; }
